@@ -1,0 +1,366 @@
+
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ffe4ec,
+        #ffd1dc,
+        #fff0f5
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow-x: hidden;
+    padding: 30px 15px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.top-decoration {
+    color: #e75480;
+    font-size: 30px;
+    letter-spacing: 15px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(42px, 8vw, 75px);
+    color: #d6336c;
+    text-shadow: 2px 3px 5px #ffffff;
+}
+
+.subtitle {
+    color: #a63c63;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.divider {
+    margin: 20px auto;
+    color: #e75480;
+    font-size: 25px;
+}
+
+.instruction {
+    color: #a63c63;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* ENVELOPE */
+
+.envelope-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 50px auto 30px;
+}
+
+.envelope {
+    width: min(340px, 85vw);
+    height: 220px;
+    position: relative;
+    background: #e75480;
+    border-radius: 5px;
+    cursor: pointer;
+    perspective: 1000px;
+    box-shadow: 0 12px 25px rgba(190, 50, 100, 0.25);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #f48fb1;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+
+    border-left: 170px solid #f8a5bd;
+    border-right: 170px solid #f8a5bd;
+    border-top: 110px solid transparent;
+
+    z-index: 4;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-top: 120px solid #d6336c;
+
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 5;
+}
+
+/* LETTER */
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 190px;
+
+    left: 5%;
+    top: 10px;
+
+    background: #fffdfd;
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition:
+        transform 1s ease,
+        height 1s ease;
+
+    z-index: 2;
+}
+
+.letter-content {
+    padding: 30px 22px;
+    text-align: left;
+}
+
+.letter-heart {
+    text-align: center;
+    color: #e75480;
+    font-size: 35px;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    text-align: center;
+    color: #d6336c;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    color: #60404d;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+.letter .dear {
+    color: #d6336c;
+    font-weight: 600;
+    text-align: left;
+}
+
+.ending {
+    text-align: right;
+    margin-top: 30px;
+}
+
+.ending p {
+    text-align: right;
+    margin-bottom: 5px;
+}
+
+.ending h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #d6336c;
+}
+
+.bottom-heart {
+    text-align: center;
+    color: #e75480;
+    letter-spacing: 12px;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+/* OPEN LETTER ANIMATION */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter {
+    height: min(650px, 65vh);
+    min-height: 400px;
+    transform: translateY(-150px);
+    overflow-y: auto;
+    z-index: 6;
+    transition:
+        transform 1s ease,
+        height 1s ease;
+}
+
+/* SCROLLBAR */
+
+.letter::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter::-webkit-scrollbar-thumb {
+    background: #f48fb1;
+    border-radius: 10px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 14px 27px;
+
+    border-radius: 30px;
+
+    background: #d6336c;
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(214, 51, 108, 0.25);
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b92559;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+.footer {
+    color: #a63c63;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+.bottom-decoration {
+    color: #d6336c;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+}
+
+/* FLOATING HEARTS */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #e75480;
+    animation: floatHeart linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 25px 12px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .envelope {
+        width: 290px;
+        height: 190px;
+    }
+
+    .envelope-front {
+        border-left-width: 145px;
+        border-right-width: 145px;
+        border-top-width: 95px;
+    }
+
+    .envelope-flap {
+        border-left-width: 145px;
+        border-right-width: 145px;
+        border-top-width: 105px;
+    }
+
+    .envelope.open .letter {
+        height: min(650px, 65vh);
+        transform: translateY(-135px);
+    }
+
+    .letter p {
+        font-size: 13px;
+    }
+
+    .letter-content {
+        padding: 25px 15px;
+    }
+
+}
